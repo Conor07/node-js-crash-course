@@ -1,0 +1,23 @@
+{
+  "name": "js-crash-course",
+  "version": "1.0.0",
+  "description": "Node.js crash course",
+  "homepage": "https://github.com/Conor07/node-js-crash-course#readme",
+  "bugs": {
+    "url": "https://github.com/Conor07/node-js-crash-course/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Conor07/node-js-crash-course.git"
+  },
+  "license": "MIT",
+  "author": "Conor Talbot",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --env-file=.env server2.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
