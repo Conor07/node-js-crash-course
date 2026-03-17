@@ -1,37 +1,28 @@
 import express from "express";
+import {
+  createPost,
+  deletePost,
+  getPost,
+  getPosts,
+  updatePost,
+} from "../controllers/postController.js";
 
 const router = express.Router();
 
-let posts = [
-  { id: 1, title: "Post 1", content: "This is the first post." },
-  { id: 2, title: "Post 2", content: "This is the second post." },
-  { id: 3, title: "Post 3", content: "This is the third post." },
-];
-
 // Get all posts:
-router.get("/", (req, res) => {
-  const limit = parseInt(req.query.limit);
-
-  if (!isNaN(limit) && limit > 0) {
-    res.status(200).json(posts.slice(0, limit));
-  } else {
-    res.status(200).json(posts);
-  }
-});
+router.get("/", getPosts);
 
 // Get single post:
-router.get("/:id", (req, res) => {
-  const id = parseInt(req.params.id);
+router.get("/:id", getPost);
 
-  const post = posts.find((p) => p.id === id);
+// Create new post:
+router.post("/", createPost);
 
-  if (!post) {
-    return res
-      .status(404)
-      .json({ msg: `A post with the id of ${id} was not found` });
-  }
+// Update a post:
 
-  res.status(200).json(post);
-});
+router.put("/:id", updatePost);
+
+// Delete a post:
+router.delete("/:id", deletePost);
 
 export default router;
