@@ -5,9 +5,40 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Home Page</title>
+    <title>Posts</title>
 </head>
 <body>
-    <h1>Home Page</h1>
+    <h1>Posts</h1>
+
+    <form id="add-post-form">
+        <label for="title">Title:</label>
+
+        <br>
+
+        <input id="title" type="text" name="title" />
+
+        <br>
+
+        <label for="title">Content:</label>
+        
+        <br>
+        
+        <input id="content" type="text" name="content" />
+
+        <button type="submit">Add post</button>
+
+    </form>
+
+    <br>
+
+    <button id="get-posts-btn">Get posts</button>
+
+    <br>
+
+    <div id="output"></div>
+
+    <br>
+
+    <script src="./js/main.js"></script>
 </body>
 </html>
